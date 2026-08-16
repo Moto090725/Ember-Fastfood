@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Menyu" %} — EMBER FAST{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title display">{% trans "To'liq" %} <span class="accent">{% trans "menyu" %}</span></h2>
+    </div>
+
+    <div class="category-scroll">
+      <a href="{% url 'menu:menu_list' %}" class="category-pill {% if not active_category %}active{% endif %}">🍽 {% trans "Barchasi" %}</a>
+      {% for cat in categories %}
+      <a href="{% url 'menu:menu_list' %}?category={{ cat.slug }}" class="category-pill {% if active_category == cat.slug %}active{% endif %}">
+        <span>{{ cat.icon }}</span> {{ cat.get_name }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="product-grid" style="margin-top: 24px;">
+      {% for product in products %}
+        {% include "menu/_product_card.html" %}
+      {% empty %}
+        <p style="color: var(--ash);">{% trans "Bu kategoriyada hozircha mahsulot yo'q." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

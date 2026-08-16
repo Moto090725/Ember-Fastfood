@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">{% trans "TOSHKENTDA 25 DAQIQADA" %}</div>
+      <h1 class="display">{% trans "Cho'g'dek qaynoq," %}<br><span class="accent">{% trans "chaqmoqdek tez." %}</span></h1>
+      <p class="lead">{% trans "Hot dog, lavash, fri va sharbatli ichimliklar — barchasi eshigingiz oldiga yetkaziladi. Kuryeringiz qayerda ekanini jonli xaritada kuzatib boring." %}</p>
+      <div class="hero-ctas">
+        <a href="{% url 'menu:menu_list' %}" class="btn btn-primary">{% trans "Menyuni ko'rish" %} →</a>
+        <a href="{% url 'menu:about' %}" class="btn btn-outline">{% trans "Biz haqimizda" %}</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ember-orb"></div>
+      <div class="hero-emoji">🌭</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title display">{% trans "Kategoriyalar" %}</h2>
+    </div>
+    <div class="category-scroll">
+      {% for cat in categories %}
+      <a href="{% url 'menu:menu_list' %}?category={{ cat.slug }}" class="category-pill">
+        <span>{{ cat.icon }}</span> {{ cat.get_name }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if popular %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title display">{% trans "Ommabop" %} <span class="accent">{% trans "taomlar" %}</span></h2>
+      <a href="{% url 'menu:menu_list' %}" class="section-link">{% trans "Barchasi" %} →</a>
+    </div>
+    <div class="product-grid">
+      {% for product in popular %}
+        {% include "menu/_product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if new_items %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title display">{% trans "Yangi" %} <span class="accent">{% trans "mahsulotlar" %}</span></h2>
+    </div>
+    <div class="product-grid">
+      {% for product in new_items %}
+        {% include "menu/_product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

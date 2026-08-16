@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Buyurtma qabul qilindi" %}{% endblock %}
+{% block content %}
+<section class="section" style="text-align:center; padding-top:80px;">
+  <div style="font-size:64px; margin-bottom:20px;">✅</div>
+  <h1 class="display" style="font-size:42px; margin-bottom:12px;">{% trans "Buyurtmangiz qabul qilindi!" %}</h1>
+  <p style="color:var(--ash-light); margin-bottom:8px;">{% trans "Buyurtma raqami" %}: <strong style="color:var(--ember);">#{{ order.order_number }}</strong></p>
+  <p style="color:var(--ash); margin-bottom:32px;">{% trans "Taxminan" %} {{ order.estimated_minutes }} {% trans "daqiqada yetkaziladi" %}</p>
+  <a href="{% url 'orders:order_tracking' order.id %}" class="btn btn-primary">{% trans "Buyurtmani kuzatish" %} →</a>
+</section>
+{% endblock %}

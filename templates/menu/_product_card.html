@@ -1,0 +1,32 @@
+{% load i18n %}
+<div class="product-card">
+  <a href="{% url 'menu:product_detail' product.id %}">
+    <div class="product-img-wrap">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.get_name }}">
+      {% else %}
+        {{ product.category.icon|default:"🍔" }}
+      {% endif %}
+      <div class="badges">
+        {% if product.is_new %}<span class="badge badge-new">{% trans "Yangi" %}</span>{% endif %}
+        {% if product.is_spicy %}<span class="badge badge-hot">🌶 {% trans "Achchiq" %}</span>{% endif %}
+        {% if product.is_popular %}<span class="badge badge-popular">⭐ {% trans "Hit" %}</span>{% endif %}
+      </div>
+    </div>
+  </a>
+  <div class="product-body">
+    <a href="{% url 'menu:product_detail' product.id %}"><div class="product-name">{{ product.get_name }}</div></a>
+    <div class="product-desc">{{ product.get_description|truncatewords:12 }}</div>
+    <div class="product-footer">
+      <div class="product-price">
+        {% if product.old_price %}<span class="old">{{ product.old_price|floatformat:0 }}</span>{% endif %}
+        {{ product.price|floatformat:0 }} {% trans "so'm" %}
+      </div>
+      <form class="quick-add-form" action="{% url 'menu:cart_add' product.id %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="add-btn" aria-label="{% trans "Savatga qo'shish" %}">+</button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Savat" %} — EMBER FAST{% endblock %}
+{% block content %}
+<section class="cart-page">
+  <h1 class="display" style="font-size:36px; margin-bottom: 24px;">{% trans "Savat" %}</h1>
+
+  {% if cart|length == 0 %}
+    <div style="text-align:center; padding: 60px 0; color: var(--ash);">
+      <div style="font-size:56px; margin-bottom:16px;">🛒</div>
+      <p style="margin-bottom:20px;">{% trans "Savatingiz bo'sh" %}</p>
+      <a href="{% url 'menu:menu_list' %}" class="btn btn-primary">{% trans "Menyuga o'tish" %}</a>
+    </div>
+  {% else %}
+    <div>
+      {% for item in cart %}
+      <div class="cart-item">
+        <div class="cart-item-img">
+          {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="">{% else %}{{ item.product.category.icon }}{% endif %}
+        </div>
+        <div>
+          <div class="cart-item-name">{{ item.product.get_name }}</div>
+          <div class="cart-item-meta">
+            {% if item.volume %}{{ item.volume.volume_ml }}ml{% endif %}
+            {% if item.sauces %} · {% for s in item.sauces %}{{ s.get_name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}
+          </div>
+          <form action="{% url 'menu:cart_update' item.key %}" method="post" style="margin-top:8px;">
+            {% csrf_token %}
+            <div class="qty-control">
+              <button type="button" onclick="this.nextElementSibling.stepDown();this.form.requestSubmit()">−</button>
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="0" onchange="this.form.requestSubmit()">
+              <button type="button" onclick="this.previousElementSibling.stepUp();this.form.requestSubmit()">+</button>
+            </div>
+          </form>
+        </div>
+        <div class="cart-item-price">{{ item.line_total|floatformat:0 }} {% trans "so'm" %}</div>
+        <form action="{% url 'menu:cart_remove' item.key %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="remove-link">{% trans "O'chirish" %}</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row"><span>{% trans "Mahsulotlar" %}</span><span>{{ cart.get_total|floatformat:0 }} {% trans "so'm" %}</span></div>
+      <div class="summary-row"><span>{% trans "Yetkazib berish" %}</span><span>{% trans "Checkout'da hisoblanadi" %}</span></div>
+      <div class="summary-row total"><span>{% trans "Jami" %}</span><span class="val">{{ cart.get_total|floatformat:0 }} {% trans "so'm" %}</span></div>
+      <a href="{% url 'orders:checkout' %}" class="btn btn-primary btn-full" style="margin-top: 16px;">{% trans "Buyurtma berish" %} →</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

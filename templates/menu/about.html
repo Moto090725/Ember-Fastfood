@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Biz haqimizda" %} — EMBER FAST{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 800px;">
+    <div class="hero-eyebrow">{% trans "BIZNING SHIYORIMIZ" %}</div>
+    <h1 class="display" style="font-size: 52px; margin-bottom: 24px;">{% trans "Cho'g'da pishirilgan," %} <span class="accent">{% trans "yurakdan yetkazilgan." %}</span></h1>
+    <p style="color: var(--ash-light); font-size: 17px; line-height: 1.8; margin-bottom: 20px;">
+      {% trans "EMBER FAST 2024-yilda Toshkentda tashkil topgan bo'lib, o'zbek ta'mchilariga tanish bo'lgan sifat va tezkorlikni birlashtirgan fastfood tajribasini taqdim etadi." %}
+    </p>
+    <p style="color: var(--ash-light); font-size: 17px; line-height: 1.8; margin-bottom: 40px;">
+      {% trans "Har bir hot dog, lavash va fri toza ingredientlardan tayyorlanadi, buyurtmangiz esa o'rtacha 25-35 daqiqada eshigingiz oldiga yetkaziladi. Kuryeringiz qayerda ekanini jonli xaritada real vaqtda kuzatishingiz mumkin." %}
+    </p>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:20px; margin-bottom:40px;">
+      <div style="background:var(--coal); border:1px solid var(--border); border-radius:var(--radius); padding:24px; text-align:center;">
+        <div style="font-size:36px; font-family:'Bebas Neue'; color:var(--ember);">50K+</div>
+        <div style="color:var(--ash); font-size:13px; margin-top:6px;">{% trans "Yetkazilgan buyurtmalar" %}</div>
+      </div>
+      <div style="background:var(--coal); border:1px solid var(--border); border-radius:var(--radius); padding:24px; text-align:center;">
+        <div style="font-size:36px; font-family:'Bebas Neue'; color:var(--ember);">28</div>
+        <div style="color:var(--ash); font-size:13px; margin-top:6px;">{% trans "Daqiqa o'rtacha yetkazish" %}</div>
+      </div>
+      <div style="background:var(--coal); border:1px solid var(--border); border-radius:var(--radius); padding:24px; text-align:center;">
+        <div style="font-size:36px; font-family:'Bebas Neue'; color:var(--ember);">4.8★</div>
+        <div style="color:var(--ash); font-size:13px; margin-top:6px;">{% trans "Mijozlar bahosi" %}</div>
+      </div>
+    </div>
+    <a href="{% url 'menu:menu_list' %}" class="btn btn-primary">{% trans "Menyuni ko'rish" %} →</a>
+  </div>
+</section>
+{% endblock %}

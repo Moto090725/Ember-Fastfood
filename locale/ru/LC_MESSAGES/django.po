@@ -1,0 +1,456 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-14 15:22+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+#: accounts/views.py:18
+msgid "Ro'yxatdan muvaffaqiyatli o'tdingiz!"
+msgstr "Вы успешно зарегистрировались!"
+
+#: accounts/views.py:33
+msgid "Login yoki parol xato"
+msgstr "Неверный логин или пароль"
+
+#: accounts/views.py:49
+msgid "Profil yangilandi"
+msgstr "Профиль обновлён"
+
+#: menu/views.py:69
+msgid "Mahsulot savatga qo'shildi"
+msgstr "Товар добавлен в корзину"
+
+#: menu/views.py:90
+msgid "Mahsulot savatdan olib tashlandi"
+msgstr "Товар удалён из корзины"
+
+#: orders/views.py:23 templates/menu/cart.html:11
+msgid "Savatingiz bo'sh"
+msgstr "Ваша корзина пуста"
+
+#: orders/views.py:182
+msgid "To'lov muvaffaqiyatli amalga oshirildi"
+msgstr "Оплата прошла успешно"
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:18
+#: templates/accounts/register.html:30 templates/base.html:49
+msgid "Kirish"
+msgstr "Войти"
+
+#: templates/accounts/login.html:6
+msgid "Xush kelibsiz"
+msgstr "Добро пожаловать"
+
+#: templates/accounts/login.html:7
+msgid "Hisobingizga kiring"
+msgstr "Войдите в свой аккаунт"
+
+#: templates/accounts/login.html:11 templates/accounts/register.html:11
+msgid "Login"
+msgstr "Логин"
+
+#: templates/accounts/login.html:15 templates/accounts/register.html:20
+msgid "Parol"
+msgstr "Пароль"
+
+#: templates/accounts/login.html:20
+msgid "Hisobingiz yo'qmi?"
+msgstr "Нет аккаунта?"
+
+#: templates/accounts/login.html:20 templates/accounts/register.html:3
+#: templates/accounts/register.html:6 templates/accounts/register.html:28
+msgid "Ro'yxatdan o'tish"
+msgstr "Регистрация"
+
+#: templates/accounts/profile.html:3 templates/accounts/profile.html:6
+msgid "Profil"
+msgstr "Профиль"
+
+#: templates/accounts/profile.html:11 templates/accounts/register.html:16
+msgid "Telefon"
+msgstr "Телефон"
+
+#: templates/accounts/profile.html:15
+msgid "Doimiy manzil"
+msgstr "Постоянный адрес"
+
+#: templates/accounts/profile.html:18
+msgid "Saqlash"
+msgstr "Сохранить"
+
+#: templates/accounts/register.html:7
+msgid "Yangi hisob yarating"
+msgstr "Создайте новый аккаунт"
+
+#: templates/accounts/register.html:25
+msgid "Parolni tasdiqlang"
+msgstr "Подтвердите пароль"
+
+#: templates/accounts/register.html:30
+msgid "Hisobingiz bormi?"
+msgstr "Уже есть аккаунт?"
+
+#: templates/base.html:7
+msgid "Ember Fast — Tez va mazali"
+msgstr "Ember Fast — Быстро и вкусно"
+
+#: templates/base.html:18
+msgid "Bosh sahifa"
+msgstr "Главная"
+
+#: templates/base.html:19 templates/base.html:80
+#: templates/menu/menu_list.html:3
+msgid "Menyu"
+msgstr "Меню"
+
+#: templates/base.html:20 templates/base.html:88 templates/menu/about.html:3
+#: templates/menu/home.html:13
+msgid "Biz haqimizda"
+msgstr "О нас"
+
+#: templates/base.html:22 templates/orders/my_orders.html:3
+#: templates/orders/my_orders.html:7
+msgid "Buyurtmalarim"
+msgstr "Мои заказы"
+
+#: templates/base.html:47
+msgid "Chiqish"
+msgstr "Выйти"
+
+#: templates/base.html:54 templates/menu/cart.html:3 templates/menu/cart.html:6
+msgid "Savat"
+msgstr "Корзина"
+
+#: templates/base.html:77
+msgid ""
+"O'zbekiston bo'ylab eng mazali fastfood taomlarini tezkor yetkazib berish "
+"xizmati."
+msgstr "Служба быстрой доставки самых вкусных блюд фастфуда по всему Узбекистану."
+
+#: templates/base.html:81
+msgid "Barcha taomlar"
+msgstr "Все блюда"
+
+#: templates/base.html:82
+msgid "Hot dog"
+msgstr "Хот-дог"
+
+#: templates/base.html:83
+msgid "Lavash"
+msgstr "Лаваш"
+
+#: templates/base.html:84
+msgid "Ichimliklar"
+msgstr "Напитки"
+
+#: templates/base.html:87
+msgid "Kompaniya"
+msgstr "Компания"
+
+#: templates/base.html:89
+msgid "Vakansiyalar"
+msgstr "Вакансии"
+
+#: templates/base.html:90
+msgid "Hamkorlik"
+msgstr "Сотрудничество"
+
+#: templates/base.html:93
+msgid "Aloqa"
+msgstr "Контакты"
+
+#: templates/base.html:99
+msgid "Barcha huquqlar himoyalangan."
+msgstr "Все права защищены."
+
+#: templates/menu/_product_card.html:11 templates/menu/home.html:58
+#: templates/menu/product_detail.html:19
+msgid "Yangi"
+msgstr "Новинка"
+
+#: templates/menu/_product_card.html:12 templates/menu/product_detail.html:20
+msgid "Achchiq"
+msgstr "Острое"
+
+#: templates/menu/_product_card.html:13 templates/menu/product_detail.html:21
+msgid "Hit"
+msgstr "Хит"
+
+#: templates/menu/_product_card.html:23 templates/menu/cart.html:36
+#: templates/menu/cart.html:46 templates/menu/cart.html:48
+#: templates/menu/product_detail.html:41 templates/menu/product_detail.html:71
+#: templates/orders/checkout.html:53 templates/orders/checkout.html:56
+#: templates/orders/checkout.html:57 templates/orders/checkout.html:58
+#: templates/orders/my_orders.html:16
+msgid "so'm"
+msgstr "сум"
+
+#: templates/menu/_product_card.html:28 templates/menu/product_detail.html:71
+msgid "Savatga qo'shish"
+msgstr "Добавить в корзину"
+
+#: templates/menu/about.html:7
+msgid "BIZNING HIKOYAMIZ"
+msgstr "НАША ИСТОРИЯ"
+
+#: templates/menu/about.html:8
+msgid "Cho'g'da pishirilgan,"
+msgstr "Приготовлено на углях,"
+
+#: templates/menu/about.html:8
+msgid "yurakdan yetkazilgan."
+msgstr "доставлено от души."
+
+#: templates/menu/about.html:10
+msgid ""
+"EMBER FAST 2024-yilda Toshkentda tashkil topgan bo'lib, o'zbek ta'mchilariga "
+"tanish bo'lgan sifat va tezkorlikni birlashtirgan fastfood tajribasini "
+"taqdim etadi."
+msgstr "EMBER FAST был основан в Ташкенте в 2024 году и предлагает фастфуд, сочетающий качество и скорость, знакомые узбекским вкусам."
+
+#: templates/menu/about.html:13
+msgid ""
+"Har bir hot dog, lavash va fri toza ingredientlardan tayyorlanadi, "
+"buyurtmangiz esa o'rtacha 25-35 daqiqada eshigingiz oldiga yetkaziladi. "
+"Kuryeringiz qayerda ekanini jonli xaritada real vaqtda kuzatishingiz mumkin."
+msgstr "Каждый хот-дог, лаваш и картофель фри готовятся из свежих ингредиентов, а ваш заказ доставляется к двери в среднем за 25-35 минут. Вы можете отслеживать местоположение курьера в режиме реального времени на карте."
+
+#: templates/menu/about.html:18
+msgid "Yetkazilgan buyurtmalar"
+msgstr "Доставленные заказы"
+
+#: templates/menu/about.html:22
+msgid "Daqiqa o'rtacha yetkazish"
+msgstr "Минут в среднем на доставку"
+
+#: templates/menu/about.html:26
+msgid "Mijozlar bahosi"
+msgstr "Оценка клиентов"
+
+#: templates/menu/about.html:29 templates/menu/home.html:12
+msgid "Menyuni ko'rish"
+msgstr "Смотреть меню"
+
+#: templates/menu/cart.html:12
+msgid "Menyuga o'tish"
+msgstr "Перейти в меню"
+
+#: templates/menu/cart.html:39
+msgid "O'chirish"
+msgstr "Удалить"
+
+#: templates/menu/cart.html:46 templates/orders/checkout.html:56
+msgid "Mahsulotlar"
+msgstr "Товары"
+
+#: templates/menu/cart.html:47 templates/orders/checkout.html:57
+msgid "Yetkazib berish"
+msgstr "Доставка"
+
+#: templates/menu/cart.html:47
+msgid "Checkout'da hisoblanadi"
+msgstr "Рассчитывается при оформлении"
+
+#: templates/menu/cart.html:48
+msgid "Jami"
+msgstr "Итого"
+
+#: templates/menu/cart.html:49 templates/orders/checkout.html:3
+msgid "Buyurtma berish"
+msgstr "Оформить заказ"
+
+#: templates/menu/home.html:8
+msgid "TOSHKENTDA 25 DAQIQADA"
+msgstr "В ТАШКЕНТЕ ЗА 25 МИНУТ"
+
+#: templates/menu/home.html:9
+msgid "Cho'g'dek qaynoq,"
+msgstr "Горячо, как угли,"
+
+#: templates/menu/home.html:9
+msgid "chaqmoqdek tez."
+msgstr "быстро, как молния."
+
+#: templates/menu/home.html:10
+msgid ""
+"Hot dog, lavash, fri va sharbatli ichimliklar — barchasi eshigingiz oldiga "
+"yetkaziladi. Kuryeringiz qayerda ekanini jonli xaritada kuzatib boring."
+msgstr "Хот-доги, лаваш, картофель фри и освежающие напитки — всё доставляется к вашей двери. Следите за курьером на живой карте."
+
+#: templates/menu/home.html:26
+msgid "Kategoriyalar"
+msgstr "Категории"
+
+#: templates/menu/home.html:42
+msgid "Ommabop"
+msgstr "Популярные"
+
+#: templates/menu/home.html:42
+msgid "taomlar"
+msgstr "блюда"
+
+#: templates/menu/home.html:43 templates/menu/menu_list.html:12
+msgid "Barchasi"
+msgstr "Все"
+
+#: templates/menu/home.html:58
+msgid "mahsulotlar"
+msgstr "товары"
+
+#: templates/menu/menu_list.html:8
+msgid "To'liq"
+msgstr "Полное"
+
+#: templates/menu/menu_list.html:8
+msgid "menyu"
+msgstr "меню"
+
+#: templates/menu/menu_list.html:24
+msgid "Bu kategoriyada hozircha mahsulot yo'q."
+msgstr "В этой категории пока нет товаров."
+
+#: templates/menu/product_detail.html:28
+msgid "gr"
+msgstr "г"
+
+#: templates/menu/product_detail.html:29
+msgid "kkal"
+msgstr "ккал"
+
+#: templates/menu/product_detail.html:38
+msgid "Hajmini tanlang"
+msgstr "Выберите объём"
+
+#: templates/menu/product_detail.html:49
+msgid "Souslar"
+msgstr "Соусы"
+
+#: templates/menu/product_detail.html:62
+msgid "Miqdori"
+msgstr "Количество"
+
+#: templates/orders/checkout.html:10
+msgid "Yetkazib berish ma'lumotlari"
+msgstr "Данные для доставки"
+
+#: templates/orders/checkout.html:15
+msgid "Ismingiz"
+msgstr "Ваше имя"
+
+#: templates/orders/checkout.html:19
+msgid "Telefon raqam"
+msgstr "Номер телефона"
+
+#: templates/orders/checkout.html:24
+msgid "Manzil"
+msgstr "Адрес"
+
+#: templates/orders/checkout.html:27
+msgid "Aniq manzil uchun xaritada nuqtani bosing"
+msgstr "Нажмите на точку на карте для точного адреса"
+
+#: templates/orders/checkout.html:32
+msgid "Izoh (ixtiyoriy)"
+msgstr "Комментарий (необязательно)"
+
+#: templates/orders/checkout.html:36
+msgid "To'lov usuli"
+msgstr "Способ оплаты"
+
+#: templates/orders/checkout.html:38
+msgid "Naqd pul"
+msgstr "Наличные"
+
+#: templates/orders/checkout.html:39
+msgid "Karta orqali (kuryerga)"
+msgstr "Картой (курьеру)"
+
+#: templates/orders/checkout.html:44
+msgid "Buyurtmani tasdiqlash"
+msgstr "Подтвердить заказ"
+
+#: templates/orders/checkout.html:49
+msgid "Buyurtma tafsilotlari"
+msgstr "Детали заказа"
+
+#: templates/orders/checkout.html:58
+msgid "Jami to'lov"
+msgstr "Итого к оплате"
+
+#: templates/orders/my_orders.html:22
+msgid "Hozircha buyurtmalar yo'q."
+msgstr "Заказов пока нет."
+
+#: templates/orders/order_success.html:3
+msgid "Buyurtma qabul qilindi"
+msgstr "Заказ принят"
+
+#: templates/orders/order_success.html:7
+msgid "Buyurtmangiz qabul qilindi!"
+msgstr "Ваш заказ принят!"
+
+#: templates/orders/order_success.html:8
+msgid "Buyurtma raqami"
+msgstr "Номер заказа"
+
+#: templates/orders/order_success.html:9
+msgid "Taxminan"
+msgstr "Примерно через"
+
+#: templates/orders/order_success.html:9
+msgid "daqiqada yetkaziladi"
+msgstr "минут будет доставлен"
+
+#: templates/orders/order_success.html:10 templates/orders/tracking.html:3
+msgid "Buyurtmani kuzatish"
+msgstr "Отследить заказ"
+
+#: templates/orders/tracking.html:10
+msgid "JONLI KUZATUV"
+msgstr "ОТСЛЕЖИВАНИЕ В РЕАЛЬНОМ ВРЕМЕНИ"
+
+#: templates/orders/tracking.html:11
+msgid "Buyurtma"
+msgstr "Заказ"
+
+#: templates/orders/tracking.html:16
+msgid "daqiqa qoldi"
+msgstr "минут осталось"
+
+#: templates/orders/tracking.html:22
+msgid "Qabul qilindi"
+msgstr "Принят"
+
+#: templates/orders/tracking.html:23
+msgid "Tayyorlanmoqda"
+msgstr "Готовится"
+
+#: templates/orders/tracking.html:24
+msgid "Yo'lda"
+msgstr "В пути"
+
+#: templates/orders/tracking.html:25
+msgid "Yetkazildi"
+msgstr "Доставлен"
+
+#: templates/orders/tracking.html:56
+msgid "Restoran"
+msgstr "Ресторан"
+
+#: templates/orders/tracking.html:57
+msgid "Sizning manzilingiz"
+msgstr "Ваш адрес"

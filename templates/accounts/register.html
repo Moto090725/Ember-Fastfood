@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Ro'yxatdan o'tish" %}{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h2 class="display">{% trans "Ro'yxatdan o'tish" %}</h2>
+  <p class="sub">{% trans "Yangi hisob yarating" %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label class="form-label">{% trans "Login" %}</label>
+      {{ form.username }}
+      {% if form.username.errors %}<div class="form-errors">{{ form.username.errors|striptags }}</div>{% endif %}
+    </div>
+    <div class="form-group">
+      <label class="form-label">{% trans "Telefon" %}</label>
+      {{ form.phone }}
+    </div>
+    <div class="form-group">
+      <label class="form-label">{% trans "Parol" %}</label>
+      {{ form.password1 }}
+      {% if form.password1.errors %}<div class="form-errors">{{ form.password1.errors|striptags }}</div>{% endif %}
+    </div>
+    <div class="form-group">
+      <label class="form-label">{% trans "Parolni tasdiqlang" %}</label>
+      {{ form.password2 }}
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">{% trans "Ro'yxatdan o'tish" %}</button>
+  </form>
+  <div class="auth-footer">{% trans "Hisobingiz bormi?" %} <a href="{% url 'accounts:login' %}">{% trans "Kirish" %}</a></div>
+</div>
+{% endblock %}

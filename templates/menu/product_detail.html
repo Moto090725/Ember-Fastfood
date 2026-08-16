@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ product.get_name }} — EMBER FAST{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 900px;">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items:start;">
+
+      <div class="product-img-wrap" style="border-radius: var(--radius); aspect-ratio: 1/1; font-size: 100px;">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.get_name }}">
+        {% else %}
+          {{ product.category.icon|default:"🍔" }}
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="badges" style="position:static; flex-direction:row; margin-bottom:14px;">
+          {% if product.is_new %}<span class="badge badge-new">{% trans "Yangi" %}</span>{% endif %}
+          {% if product.is_spicy %}<span class="badge badge-hot">🌶 {% trans "Achchiq" %}</span>{% endif %}
+          {% if product.is_popular %}<span class="badge badge-popular">⭐ {% trans "Hit" %}</span>{% endif %}
+        </div>
+        <h1 class="display" style="font-size: 40px; margin-bottom: 12px;">{{ product.get_name }}</h1>
+        <p style="color: var(--ash-light); margin-bottom: 20px;">{{ product.get_description }}</p>
+
+        {% if product.calories or product.weight_grams %}
+        <div style="display:flex; gap:20px; margin-bottom:20px; font-size:13px; color: var(--ash);">
+          {% if product.weight_grams %}<span>⚖️ {{ product.weight_grams }} {% trans "gr" %}</span>{% endif %}
+          {% if product.calories %}<span>🔥 {{ product.calories }} {% trans "kkal" %}</span>{% endif %}
+        </div>
+        {% endif %}
+
+        <form action="{% url 'menu:cart_add' product.id %}" method="post">
+          {% csrf_token %}
+
+          {% if volumes %}
+          <div class="form-group">
+            <label class="form-label">{% trans "Hajmini tanlang" %}</label>
+            <select name="volume" class="form-select">
+              {% for v in volumes %}
+              <option value="{{ v.id }}">{{ v.volume_ml }} ml — {{ v.price|floatformat:0 }} {% trans "so'm" %}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% endif %}
+
+          {% if sauces %}
+          <div class="form-group">
+            <label class="form-label">{% trans "Souslar" %}</label>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              {% for sauce in sauces %}
+              <label style="display:flex; align-items:center; gap:6px; background: var(--coal-light); padding:9px 14px; border-radius:8px; font-size:13px; cursor:pointer; border:1px solid var(--border);">
+                <input type="checkbox" name="sauces" value="{{ sauce.id }}" style="accent-color: var(--ember);">
+                {{ sauce.get_name }} {% if not sauce.is_free %}(+{{ sauce.price|floatformat:0 }}){% endif %}
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="form-group">
+            <label class="form-label">{% trans "Miqdori" %}</label>
+            <div class="qty-control" style="width: fit-content;">
+              <button type="button" onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" name="quantity" value="1" min="1" max="20">
+              <button type="button" onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top: 10px;">
+            {% trans "Savatga qo'shish" %} — {{ product.price|floatformat:0 }} {% trans "so'm" %}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

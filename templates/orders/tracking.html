@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Buyurtmani kuzatish" %}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+{% endblock %}
+{% block content %}
+<section class="tracking-page">
+  <div class="tracking-header">
+    <div class="hero-eyebrow" style="justify-content:center;">{% trans "JONLI KUZATUV" %}</div>
+    <h1 class="display" style="font-size:32px;">{% trans "Buyurtma" %} <span class="order-num">#{{ order.order_number }}</span></h1>
+  </div>
+
+  <div class="eta-display">
+    <div class="eta-minutes" id="eta-value">{{ order.eta_minutes_left }}</div>
+    <div class="eta-label">{% trans "daqiqa qoldi" %}</div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width: {{ order.progress_percent }}%;"></div>
+    </div>
+    <div class="status-steps" id="status-steps">
+      <div class="status-step" data-status="confirmed"><div class="dot"></div>{% trans "Qabul qilindi" %}</div>
+      <div class="status-step" data-status="cooking"><div class="dot"></div>{% trans "Tayyorlanmoqda" %}</div>
+      <div class="status-step" data-status="on_the_way"><div class="dot"></div>{% trans "Yo'lda" %}</div>
+      <div class="status-step" data-status="delivered"><div class="dot"></div>{% trans "Yetkazildi" %}</div>
+    </div>
+  </div>
+
+  <div id="tracking-map"></div>
+
+  <div class="courier-card" id="courier-card" style="{% if not order.courier %}display:none;{% endif %}">
+    <div class="courier-avatar">🛵</div>
+    <div class="courier-info">
+      <div class="courier-name" id="courier-name">{{ order.courier.full_name }}</div>
+      <div class="courier-vehicle" id="courier-vehicle">{{ order.courier.get_vehicle_display }}</div>
+    </div>
+    <a href="tel:{{ order.courier.phone }}" class="courier-call">📞</a>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const orderId = {{ order.id }};
+const destLat = {{ order.address_lat|default:"41.311081" }};
+const destLng = {{ order.address_lng|default:"69.240562" }};
+const restaurantLat = 41.311081, restaurantLng = 69.240562;
+
+const map = L.map('tracking-map').setView([restaurantLat, restaurantLng], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+
+const restaurantIcon = L.divIcon({html: '🏠', className: '', iconSize: [30,30]});
+const destIcon = L.divIcon({html: '📍', className: '', iconSize: [30,30]});
+const courierIcon = L.divIcon({html: '🛵', className: '', iconSize: [30,30]});
+
+L.marker([restaurantLat, restaurantLng], {icon: restaurantIcon}).addTo(map).bindPopup("{% trans 'Restoran' %}");
+L.marker([destLat, destLng], {icon: destIcon}).addTo(map).bindPopup("{% trans 'Sizning manzilingiz' %}");
+
+let courierMarker = null;
+const bounds = L.latLngBounds([[restaurantLat, restaurantLng],[destLat, destLng]]);
+map.fitBounds(bounds, {padding: [40,40]});
+
+const statusOrder = ['confirmed', 'cooking', 'on_the_way', 'delivered'];
+
+function updateStatusSteps(status) {
+  const idx = statusOrder.indexOf(status);
+  document.querySelectorAll('.status-step').forEach((el) => {
+    const stepIdx = statusOrder.indexOf(el.dataset.status);
+    el.classList.toggle('done', stepIdx <= idx);
+  });
+}
+
+function poll() {
+  fetch(`/orders/tracking/${orderId}/api/`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('eta-value').textContent = data.eta_minutes_left;
+      document.getElementById('progress-fill').style.width = data.progress_percent + '%';
+      updateStatusSteps(data.status);
+
+      if (data.courier) {
+        document.getElementById('courier-card').style.display = 'flex';
+        document.getElementById('courier-name').textContent = data.courier.name;
+        document.getElementById('courier-vehicle').textContent = data.courier.vehicle;
+
+        const pos = [data.courier.lat, data.courier.lng];
+        if (!courierMarker) {
+          courierMarker = L.marker(pos, {icon: courierIcon}).addTo(map);
+        } else {
+          courierMarker.setLatLng(pos);
+        }
+      }
+
+      if (data.status === 'delivered') {
+        clearInterval(pollInterval);
+      }
+    });
+}
+
+poll();
+const pollInterval = setInterval(poll, 4000);
+</script>
+{% endblock %}
